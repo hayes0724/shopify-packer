@@ -44,7 +44,7 @@ those settings:
 
 ```javascript
 // src/scripts/layout/theme.js
-import 'Styles/theme.scss';
+import 'Styles/layout/theme.scss';
 ```
 
 ```scss
