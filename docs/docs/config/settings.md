@@ -23,6 +23,8 @@ module.exports = {
     'theme.dist.root': path.join(process.cwd(), 'dist'),
     // Change your theme source templates
     'theme.src.templates': path.join(process.cwd(), 'src/templates'),
+    // Change your theme source styles (import them with the `Styles` alias, see below)
+    'theme.src.styles': path.join(process.cwd(), 'src/styles'),
     // Configure network settigns if you don't like the autoconfig
     'network.ipAddress': '192.168.1.1',
     'network.external': '',
@@ -33,6 +35,25 @@ module.exports = {
     'entrypoints': {},
 }
 ```
+
+### Styles and scripts directories
+Styles and scripts are bundled through the imports in your JS entrypoints, not
+by scanning a folder. To make `theme.src.styles` and `theme.src.scripts` take
+effect, import from the `Styles` and `Scripts` webpack aliases, which point to
+those settings:
+
+```javascript
+// src/scripts/layout/theme.js
+import 'Styles/theme.scss';
+```
+
+```scss
+// Inside SCSS files
+@import 'Styles/settings';
+```
+
+Relative imports such as `../../styles/theme.scss` keep working, but they
+ignore these settings.
 
 ### Network settings
 These are not required and by default are blank. If you would like to change the ip address that the local development server

@@ -10,6 +10,12 @@ const core = {
     path: config.get('theme.dist.assets'),
     clean: true,
   },
+  resolve: {
+    alias: {
+      Styles: config.get('theme.src.styles'),
+      Scripts: config.get('theme.src.scripts'),
+    },
+  },
   resolveLoader: {
     modules: [
       path.resolve(__dirname, '../../../node_modules'),

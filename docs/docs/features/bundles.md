@@ -106,6 +106,14 @@ styles that are used through most of the theme's pages, such as header
 and navigation styles. ``product.scss`` might include styles that are
 specific to the product template, such as a product image gallery.
 
+The same imports can be written with the ``Styles`` alias, which points to the
+``theme.src.styles`` setting (``src/styles`` by default). Use the alias if you
+change that setting in ``packer.config.js``, because relative paths ignore it:
+
+```js
+import 'Styles/layout/theme.scss';
+```
+
 The following imports would generate the following files:
 
 - ``layout.theme.css.liquid``
